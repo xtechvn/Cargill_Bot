@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "code": "OK",
+  "message": null,
+  "data": {
+    "items": [
+      {
+        "id": 1234,
+        "recordNumber": 15,
+        "loadingOrder": 3,
+        "displayStt": 3,
+        "vehicleNumber": "61C12345",
+        "customerName": "CÔNG TY ABC",
+        "driverName": "NGUYỄN VĂN A",
+        "phoneNumber": "0901234567",
+        "vehicleStatus": 0,
+        "vehicleStatusName": "Đã đến NM",
+        "flowStage": "factory",
+        "flowStageLabel": "B1 — Đến nhà máy / bảo vệ"
+      }
+    ],
+    "page": 1,
+    "pageSize": 20,
+    "totalCount": 1,
+    "totalPages": 1
+  }
+}

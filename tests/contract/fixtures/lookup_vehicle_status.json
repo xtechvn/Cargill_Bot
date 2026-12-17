@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "code": "OK",
+  "message": null,
+  "data": [
+    { "codeValue": 0, "description": "Đã đến NM", "type": "VEHICLE_STATUS" },
+    { "codeValue": 1, "description": "Blank", "type": "VEHICLE_STATUS" },
+    { "codeValue": 2, "description": "Rác", "type": "VEHICLE_STATUS" }
+  ]
+}

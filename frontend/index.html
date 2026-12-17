@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#0f3d2e" />
+  <title>Trợ lý Cargill CMS — Bình Dương</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/app.css?v=20261215d" />
+</head>
+<body>
+  <a class="skip-link" href="#chat">Bỏ qua đến hội thoại</a>
+
+  <!-- Staff login gate -->
+  <div class="auth-gate" id="authGate" hidden>
+    <div class="auth-card">
+      <span class="mark auth-mark" aria-hidden="true">CG</span>
+      <h1>Trợ lý Cargill CMS</h1>
+      <p>Đăng nhập bằng tài khoản CMS để xem và tiếp tục các hội thoại của bạn.</p>
+      <a class="btn-primary auth-login" id="authLoginBtn" href="#">Đăng nhập bằng tài khoản CMS</a>
+    </div>
+  </div>
+
+  <div class="layout" id="appLayout" hidden>
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+    <aside class="topics-panel" id="topicsPanel" aria-label="Danh sách hội thoại">
+      <div class="topics-head">
+        <div class="topics-brand">
+          <span class="mark" aria-hidden="true">CG</span>
+          <div class="topics-brand-text">
+            <p class="brand-name">Cargill CMS</p>
+            <p class="brand-sub" id="panelUserName">Hội thoại</p>
+          </div>
+        </div>
+        <button type="button" class="btn-icon-square btn-close-drawer" id="btnCloseDrawer" aria-label="Đóng menu">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <button type="button" class="btn-new-topic" id="btnNewChat" title="Hội thoại mới" aria-label="Hội thoại mới">
+        <span class="btn-new-icon" aria-hidden="true">+</span>
+        <span class="btn-new-label">Hội thoại mới</span>
+      </button>
+
+      <div class="topics-search">
+        <label class="sr-only" for="topicSearch">Tìm hội thoại</label>
+        <input type="search" id="topicSearch" placeholder="Tìm hội thoại…" autocomplete="off" />
+      </div>
+
+      <div class="topics-scroll" id="topicsScroll" tabindex="-1">
+        <div id="topicsList" class="topics-list" role="list"></div>
+        <p class="topics-empty" id="topicsEmpty" hidden>Chưa có hội thoại nào.</p>
+        <p class="topics-loading" id="topicsLoading" hidden>Đang tải…</p>
+      </div>
+
+      <div class="topics-foot">
+        <span class="mode-badge" id="modeBadge" aria-live="polite">Đang tải…</span>
+        <button type="button" class="btn-ghost btn-logout" id="btnLogout" hidden>Đăng xuất</button>
+      </div>
+    </aside>
+
+    <div class="app">
+      <header class="top" role="banner">
+        <div class="top-left">
+          <button type="button" class="btn-icon-square btn-menu" id="btnMenu" aria-label="Mở danh sách hội thoại" aria-controls="topicsPanel" aria-expanded="false">
+            <span aria-hidden="true">☰</span>
+          </button>
+          <div class="brand">
+            <span class="mark brand-mark-desktop" aria-hidden="true">CG</span>
+            <div>
+              <p class="brand-name">Trợ lý Cargill CMS</p>
+              <p class="brand-sub">Luồng xe · Chi nhánh Bình Dương</p>
+            </div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span class="active-topic-title" id="activeTopicTitle" hidden></span>
+        </div>
+      </header>
+
+      <main class="shell" id="shell">
+        <section class="welcome" id="welcome" aria-label="Màn hình chào">
+          <h1>Xin chào</h1>
+          <p id="welcomeBlurb">Hỏi về biển số, hàng đợi, thống kê ngày — trả lời bằng dữ liệu CMS đọc.</p>
+          <div class="chips" id="chips" role="list"></div>
+          <form class="driver-form" id="driverForm" hidden>
+            <h2>Tra cứu xe của bạn</h2>
+            <p class="driver-hint">Nhập biển số hoặc 4 số cuối SĐT (chỉ cần một).</p>
+            <label>
+              Biển số
+              <input id="driverPlate" name="plate" autocomplete="off" placeholder="VD: 30G57371" />
+            </label>
+            <label>
+              4 số cuối SĐT
+              <input id="driverPhone" name="phoneLast4" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="4567" />
+            </label>
+            <button type="submit" class="btn-primary">Tra cứu</button>
+          </form>
+        </section>
+
+        <div class="chat-load-older" id="chatLoadOlder" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Đang tải tin cũ hơn…</span>
+        </div>
+
+        <section class="chat" id="chat" aria-live="polite" aria-relevant="additions" tabindex="-1"></section>
+
+        <div class="error-banner" id="errorBanner" role="alert" hidden>
+          <p id="errorText"></p>
+          <button type="button" class="btn-primary" id="btnRetry">Thử lại</button>
+        </div>
+      </main>
+
+      <form class="composer" id="form" aria-label="Nhập tin nhắn">
+        <div class="composer-inner">
+          <textarea id="input" rows="1" placeholder="Nhập câu hỏi…" aria-label="Nội dung tin nhắn"></textarea>
+          <div class="composer-actions">
+            <button type="button" class="btn-ghost" id="btnStop" hidden>Dừng</button>
+            <button type="submit" class="btn-send" id="send">Gửi</button>
+          </div>
+        </div>
+        <p class="composer-hint">Enter gửi · Shift+Enter xuống dòng</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Rename dialog -->
+  <dialog class="modal" id="renameDialog" aria-labelledby="renameTitle">
+    <form method="dialog" id="renameForm">
+      <h2 id="renameTitle">Đổi tên hội thoại</h2>
+      <label class="sr-only" for="renameInput">Tiêu đề mới</label>
+      <input id="renameInput" type="text" maxlength="200" required autocomplete="off" />
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="renameCancel" value="cancel">Hủy</button>
+        <button type="submit" class="btn-primary" id="renameSave" value="save">Lưu</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Delete confirm -->
+  <dialog class="modal" id="deleteDialog" aria-labelledby="deleteTitle">
+    <form method="dialog" id="deleteForm">
+      <h2 id="deleteTitle">Xóa hội thoại?</h2>
+      <p id="deleteBlurb">Hội thoại sẽ bị ẩn khỏi danh sách. Bạn không thể hoàn tác từ đây.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="deleteCancel" value="cancel">Hủy</button>
+        <button type="submit" class="btn-danger" id="deleteConfirm" value="confirm">Xóa</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/assets/vendor/marked.v15.0.7.min.js" defer></script>
+  <script src="/assets/vendor/purify.v3.2.4.min.js" defer></script>
+  <script src="/assets/app.js?v=20261215d" type="module"></script>
+</body>
+</html>

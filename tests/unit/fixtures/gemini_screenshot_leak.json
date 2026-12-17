@@ -1,0 +1,5 @@
+{
+  "description": "Payload giống screenshot live: Python list-of-dicts với extras.signature",
+  "content": "[{'type': 'text', 'text': 'Chào anh Cường!\\n\\n**Xe 30G57371** đang ở bước factory.', 'extras': {'signature': 'sig_live_leak_abc'}}]",
+  "expected_text": "Chào anh Cường!\n\n**Xe 30G57371** đang ở bước factory."
+}

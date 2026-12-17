@@ -1,0 +1,6 @@
+{
+  "success": true,
+  "code": "INSERTED",
+  "message": "Đăng ký xe thành công",
+  "data": { "id": 1234, "alreadyExists": false, "flowStage": "registered" }
+}

@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "code": "OK",
+  "message": null,
+  "data": {
+    "fromDate": "2026-12-13T00:00:00",
+    "toDate": "2026-12-13T00:00:00",
+    "totalCar": 120,
+    "totalCarCompleted": 80,
+    "totalCarUnfinished": 40,
+    "totalCarArriving16h": 5,
+    "totalCarMultipleTrough": 3,
+    "totalWeightTroughType": 1500.5,
+    "totalWeightNotCompleted": 200.0,
+    "avgTimePerCompletedCarHour": 1.2,
+    "countsByStage": {
+      "registered": 10,
+      "factory": 8,
+      "processing": 12,
+      "call_scale": 5,
+      "weighed_in": 4,
+      "trough": 6,
+      "weighed_out": 3
+    }
+  }
+}

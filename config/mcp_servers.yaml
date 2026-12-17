@@ -1,0 +1,37 @@
+# Nguồn dữ liệu mặc định: CMS Cargill Bình Dương (HTTP /api/chatbot).
+# Tool thực tế đăng ký theo CHAT_MODE + ENABLE_WRITE_TOOLS (MCP server lọc).
+# command dùng sys.executable — được inject khi load MCP (không phụ thuộc `python` trên PATH).
+# Offline/demo: đặt DATA_SOURCE=sqlite và dùng mcp_servers.sqlite.yaml.
+servers:
+  - name: cms
+    transport: stdio
+    command: python
+    args:
+      - -m
+      - sample_mcp.cms_server
+    tool_access:
+      get_my_vehicle: read_only
+      driver_vehicle_status: read_only
+      get_queue_position: read_only
+      get_call_status: read_only
+      get_driver_inspection: read_only
+      get_registration_rules: read_only
+      list_vehicles: read_only
+      count_registrations: read_only
+      get_vehicle: read_only
+      get_vehicle_by_plate: read_only
+      list_vehicles_by_stage: read_only
+      get_trough_weights: read_only
+      get_vehicle_weights: read_only
+      get_vehicle_audio: read_only
+      get_stats_summary: read_only
+      get_counts_by_stage: read_only
+      list_lookup_types: read_only
+      get_lookup: read_only
+      get_troughs_board: read_only
+      get_weighing_exceptions: read_only
+      get_inspections_expiring: read_only
+      get_obd_daily: read_only
+      register_vehicle: requires_approval
+      update_vehicle_status: requires_approval
+      update_vehicle_notes: requires_approval

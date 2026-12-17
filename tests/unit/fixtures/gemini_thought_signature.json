@@ -1,0 +1,25 @@
+{
+  "tool_calls": [
+    {
+      "name": "get_vehicle_by_plate",
+      "args": { "plate": "30G57371" },
+      "id": "call_plate_1",
+      "type": "tool_call"
+    }
+  ],
+  "openai_tool_calls": [
+    {
+      "id": "call_plate_1",
+      "type": "function",
+      "function": {
+        "name": "get_vehicle_by_plate",
+        "arguments": "{\"plate\":\"30G57371\"}"
+      },
+      "extra_content": {
+        "google": {
+          "thought_signature": "sig_abc_fixture_001"
+        }
+      }
+    }
+  ]
+}

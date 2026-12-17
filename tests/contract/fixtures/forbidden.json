@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "code": "FORBIDDEN",
+  "message": "Key chỉ có quyền read",
+  "data": null
+}

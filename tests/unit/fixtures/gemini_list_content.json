@@ -1,0 +1,13 @@
+{
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "internal",
+      "thought_signature": "sig_should_never_leak"
+    },
+    {
+      "type": "text",
+      "text": "Xe 30G57371 đang ở bước factory."
+    }
+  ]
+}

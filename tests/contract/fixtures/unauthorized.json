@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "code": "UNAUTHORIZED",
+  "message": "API key không hợp lệ",
+  "data": null
+}

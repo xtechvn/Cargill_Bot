@@ -1,0 +1,32 @@
+# Fallback offline/demo — SQLite sample fleet (không nối CMS).
+# Dùng: set MCP_CONFIG_PATH=config/mcp_servers.sqlite.yaml  và DATA_SOURCE=sqlite
+servers:
+  - name: fleet
+    transport: stdio
+    command: python
+    args:
+      - -m
+      - sample_mcp.fleet_server
+    env:
+      FLEET_BACKEND: sqlite
+      FLEET_SQLITE_PATH: data/fleet.sqlite
+    tool_access:
+      list_vehicles: read_only
+      search_vehicles: read_only
+      get_vehicle: read_only
+      list_drivers: read_only
+      search_drivers: read_only
+      get_driver: read_only
+      list_trips: read_only
+      search_trips: read_only
+      get_trip: read_only
+      list_maintenance: read_only
+      get_maintenance: read_only
+      create_vehicle: requires_approval
+      update_vehicle: requires_approval
+      create_driver: requires_approval
+      update_driver: requires_approval
+      create_trip: requires_approval
+      update_trip: requires_approval
+      create_maintenance: requires_approval
+      update_maintenance: requires_approval
